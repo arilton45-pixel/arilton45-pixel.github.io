@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portefólio de Arilton Pedro Da Silveira: desenvolvimento web e de aplicações em Luanda.">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Arilton da Silveira</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; projects as a 2-col grid; career shown as a git log */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #14181f;
+  --muted: #5b6372;
+  --line: #e1e4ea;
+  --accent: #0b7a6c;
+  --accent-soft: #e2f3f0;
+  --code-bg: #10151c;
+  --code-fg: #d7dde6;
+  --code-dim: #7d8796;
+  --code-hash: #e3b341;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1116; --surface: #151b23; --fg: #e8ecf1; --muted: #9aa4b2; --line: #26303b;
+    --accent: #3fc8b3; --accent-soft: #12302c; --code-bg: #0a0e13; --code-fg: #d7dde6;
+    --code-dim: #7d8796; --code-hash: #e3b341; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1116; --surface: #151b23; --fg: #e8ecf1; --muted: #9aa4b2; --line: #26303b;
+  --accent: #3fc8b3; --accent-soft: #12302c; --code-bg: #0a0e13; --code-fg: #d7dde6;
+  --code-dim: #7d8796; --code-hash: #e3b341; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 56px 72px; display: grid; gap: 64px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 20px; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header { display: grid; gap: 18px; }
+.role { font-family: var(--mono); font-size: 0.9rem; color: var(--accent); }
+.lead { font-size: 1.125rem; color: var(--muted); max-width: 62ch; }
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.85rem;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg);
+  user-select: all;
+}
+.chip button {
+  font: inherit; font-size: 0.75rem; border: 0; background: var(--accent-soft); color: var(--accent);
+  border-radius: 5px; padding: 2px 8px; cursor: pointer; user-select: none;
+}
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.project {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px;
+  display: grid; gap: 12px; align-content: start; min-width: 0;
+}
+.project.featured { grid-column: 1 / -1; border-color: var(--accent); }
+.kind { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.04em; }
+.project p { color: var(--muted); }
+.project ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.shot { margin: -24px -24px 4px; border-bottom: 1px solid var(--line); background: var(--code-bg); border-radius: 12px 12px 0 0; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.shots { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); }
+.square img { aspect-ratio: 1 / 1; object-fit: cover; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--mono); font-size: 0.75rem; padding: 3px 8px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
+
+.log { background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 22px; overflow-x: auto; font-family: var(--mono); font-size: 0.85rem; line-height: 1.7; }
+.log .cmd { color: var(--code-dim); margin-bottom: 10px; }
+.log .entry { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 6px 0; }
+.log .hash { color: var(--code-hash); }
+.log .msg { min-width: 0; }
+.log .where { color: var(--code-dim); }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; }
+.skills h3 { font-size: 0.95rem; margin-bottom: 8px; }
+.skills p { color: var(--muted); font-size: 0.95rem; }
+
+footer { color: var(--muted); font-size: 0.875rem; border-top: 1px solid var(--line); padding-top: 24px; }
+@media (prefers-reduced-motion: no-preference) { .chip button { transition: background .15s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="role">Desenvolvedor Web e de Aplicações · Luanda</span>
+    <h1>Arilton Pedro Da Silveira</h1>
+    <p class="lead">Faço sites, aplicações móveis e bases de dados, do primeiro esboço até à publicação. Antes de programar, trabalhei como técnico informático e no audiovisual, por isso sei dar apoio a quem usa a tecnologia e explicar as coisas de forma simples.</p>
+    <div class="contacts">
+      <span class="chip"><span id="tel">944 999 462</span><button type="button" data-copy="tel">Copiar</button></span>
+      <span class="chip"><span id="mail">arilton@kasakaapp.net</span><button type="button" data-copy="mail">Copiar</button></span>
+      <span class="chip">Camama, Luanda</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Projetos</h2>
+    <div class="projects">
+      <article class="project featured">
+        <div class="shot shots">
+          <img src="img/kasaka-site.png" alt="Site da KASAKA com a demonstração da app num telemóvel" width="1280" height="800">
+          <img src="img/kasaka-banner.png" alt="Banner da KASAKA: serviços do dia a dia" width="1200" height="420">
+        </div>
+        <span class="kind">Aplicação móvel + servidor + site</span>
+        <h3>KASAKA — serviços ao domicílio</h3>
+        <p>Aplicação para Android e iPhone que liga clientes a profissionais (canalizadores, eletricistas, limpeza e outros). O cliente faz o pedido, recebe ofertas e paga pela app; o profissional recebe o trabalho e é avaliado no fim.</p>
+        <ul>
+          <li>App em Flutter com mapa em tempo real nos dois sentidos, notificações e lembretes</li>
+          <li>Base de dados e servidor em Supabase (PostgreSQL): contas, pedidos, ofertas, avaliações e níveis de profissional</li>
+          <li>Assistente de voz dentro da app</li>
+          <li>Site de apresentação em HTML, CSS e JavaScript</li>
+          <li>Código em Git, com testes automáticos</li>
+        </ul>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Supabase</span><span class="tag">SQL</span><span class="tag">HTML/CSS/JS</span><span class="tag">Git</span></div>
+      </article>
+      <article class="project">
+        <div class="shot square"><img src="img/avant-kit-sim.png" alt="Kit Sim da AVANT: três convites de casamento digitais" width="1200" height="1200"></div>
+        <span class="kind">Marca própria</span>
+        <h3>AVANT — convites digitais e sites</h3>
+        <p>Convites digitais para casamentos e eventos, sites e pequenas aplicações para clientes. Trato do pedido, do orçamento, do desenho, da publicação e do apoio depois da entrega.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Atendimento</span></div>
+      </article>
+      <article class="project">
+        <div class="shot square"><img src="img/royalties.png" alt="Protótipo da app de royalties: lista de músicas com partes à venda" width="1280" height="800"></div>
+        <span class="kind">Protótipo de aplicação</span>
+        <h3>App de royalties musicais</h3>
+        <p>Os fãs compram partes dos royalties de músicas de Afro House, Kizomba e Kuduro, os artistas recebem financiamento e os DJs descobrem músicas novas. Inclui carteira, ofertas com partes vendidas e áreas para DJ e artista.</p>
+        <div class="tags"><span class="tag">Protótipo</span><span class="tag">HTML/CSS/JS</span><span class="tag">UX mobile</span></div>
+      </article>
+      <article class="project">
+        <span class="kind">Comunicação digital</span>
+        <h3>Emails, vídeos e materiais de lançamento</h3>
+        <p>Emails de boas-vindas e de lançamento em HTML, vídeos promocionais com música própria e materiais gráficos para redes sociais.</p>
+        <div class="tags"><span class="tag">Email HTML</span><span class="tag">Vídeo</span><span class="tag">Photoshop</span><span class="tag">Marketing digital</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Percurso</h2>
+    <div class="log" role="list">
+      <div class="cmd">$ git log --oneline carreira</div>
+      <div class="entry" role="listitem"><span class="hash">HEAD</span><span class="msg">Desenvolvedor principal · plataforma de serviços ao domicílio <span class="where">(projeto próprio)</span></span></div>
+      <div class="entry" role="listitem"><span class="hash">avant</span><span class="msg">Fundador e desenvolvedor · AVANT <span class="where">(Luanda)</span></span></div>
+      <div class="entry" role="listitem"><span class="hash">gti</span><span class="msg">Técnico informático · GTI <span class="where">— manutenção de computadores e apoio a utilizadores</span></span></div>
+      <div class="entry" role="listitem"><span class="hash">tpa</span><span class="msg">Estágio de técnico de som e sonoplastia · TPA</span></div>
+      <div class="entry" role="listitem"><span class="hash">sbr</span><span class="msg">Produtor de áudio e realizador · Street Boyz Records <span class="where">— 2 anos</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que sei fazer</h2>
+    <div class="skills">
+      <div><h3>Web</h3><p>HTML, CSS, JavaScript, sites que funcionam bem no telemóvel, publicação e domínios.</p></div>
+      <div><h3>Dados</h3><p>SQL, PostgreSQL, Supabase: tabelas, permissões, migrações e funções no servidor.</p></div>
+      <div><h3>Aplicações</h3><p>Flutter e Dart para Android e iPhone, mapas, notificações, pagamentos.</p></div>
+      <div><h3>Suporte</h3><p>Hardware e software, noções de redes (CCNA) e segurança (Fortinet NSE 1 e 2), apoio a utilizadores.</p></div>
+      <div><h3>Ferramentas</h3><p>Git e GitHub, VS Code, Android Studio, Word, Excel, Primavera, Photoshop.</p></div>
+      <div><h3>Pessoal</h3><p>Comunicação clara, organização de prazos, pontualidade. Português fluente, inglês básico.</p></div>
+    </div>
+  </section>
+
+  <footer>Arilton Pedro Da Silveira · Luanda, Angola</footer>
+</div>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var text = el.textContent;
+    function done() { btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = 'Copiar'; }, 1500); }
+    function fallback() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+
+</html>
